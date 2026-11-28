@@ -1,6 +1,16 @@
+<!--
+ * @Author: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
+ * @Date: 2026-11-28 13:35:26
+ * @LastEditors: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
+ * @LastEditTime: 2026-11-28 13:39:51
+ * @FilePath: /AAAI-26/FreqForcing/README.md
+ * @Description: 
+ * 
+ * Copyright (c) 2026 by ${git_name_email}, All Rights Reserved. 
+-->
 # FreqForcing: Autoregressive Long Video Generation via Spectral Self-Anchoring
 
-[Jiatong Li](https://github.com/jiatongli2024), [Leo Liang](https://github.com/jiatongli2024/FreqForcing), [Linghe Kong](https://www.cs.sjtu.edu.cn/~linghe.kong/), and [Yulun Zhang](http://yulunzhang.com/)
+[Jiatong Li](https://github.com/jiatongli2024), [Yulun Zhang](http://yulunzhang.com/), [Leo Liang](https://github.com/jiatongli2024/FreqForcing), and [Linghe Kong](https://www.cs.sjtu.edu.cn/~linghe.kong/)
 
 "FreqForcing: Autoregressive Long Video Generation via Spectral Self-Anchoring", arXiv 2026
 
@@ -15,10 +25,13 @@
 
 ## 📚 Table of Contents
 
-- [🔥 News](#-news)
-- [📘 Abstract](#-abstract)
-- [📝 Method Overview](#-method-overview)
-- [📌 Citation](#-citation)
+- [FreqForcing: Autoregressive Long Video Generation via Spectral Self-Anchoring](#freqforcing-autoregressive-long-video-generation-via-spectral-self-anchoring)
+  - [📚 Table of Contents](#-table-of-contents)
+  - [🔥 News](#-news)
+  - [📘 Abstract](#-abstract)
+  - [📝 Method Overview](#-method-overview)
+  - [TODO List](#todo-list)
+  - [📌 Citation ](#-citation)
 
 ---
 
@@ -28,7 +41,7 @@
 
 ## 📘 Abstract
 
-> Autoregressive video diffusion models enable real-time streaming video generation. However, errors introduced during self-rollout accumulate over long horizons, manifesting as color drift, motion stagnation, and eventual visual collapse. In this paper, we characterize this phenomenon from a frequency-domain perspective: error accumulation appears as a pronounced energy drift in the low-frequency bands. We further investigate the effectiveness of attention sink in the frequency domain, and find that it improves the video quality by alleviating the spectral energy drift to some extent, but cannot fully resolve it. Motivated by the above analysis, we propose **FreqForcing**, a training-free framework that addresses error accumulation in long-video generation via Spectral Self-Anchoring (SSA). The proposed SSA leverages the low-frequency components of anchor attention to maintain long-horizon visual stability, while preserving dynamic motion through the high-frequency components of local attention. Our FreqForcing extends Self-Forcing pretrained on *5s* clips to two-minute generation, achieving $24\times$ extrapolation. Extensive experiments show that FreqForcing outperforms existing training-free methods quantitatively and qualitatively while remaining competitive with representative training-based approaches.
+> Autoregressive video diffusion models enable real-time streaming video generation. However, errors introduced during self-rollout accumulate over long horizons, manifesting as color drift, motion stagnation, and eventual visual collapse. Existing training-free methods attribute error accumulation to the loss of historical context and use attention sink to compensate for this loss. However, we find that visual degradation primarily stems from erroneous historical tokens, whose key-value pairs distort attention outputs. Although attention sink partially alleviates this issue, visual degradation persists. Motivated by the above analysis, we propose **FreqForcing**, a training-free framework that rectifies attention outputs in long-video generation via Spectral Self-Anchoring (SSA). The proposed SSA leverages the low-frequency components of anchor attention to maintain long-horizon visual stability, while preserving recent changes through the high-frequency components of local attention. FreqForcing extends models pretrained on *5s* clips to minutes-long generation without finetuning. Extensive experiments show that FreqForcing outperforms existing training-free methods quantitatively and qualitatively.
 
 ## 📝 Method Overview
 
@@ -47,7 +60,7 @@ If you find the code helpful in your research or work, please cite the following
 ```
 @article{li2026freqforcing,
   title={FreqForcing: Autoregressive Long Video Generation via Spectral Self-Anchoring},
-  author={Li, Jiatong and Liang, Leo and Kong, Linghe and Zhang, Yulun},
+  author={Li, Jiatong and Zhang, Yulun and Liang, Leo and Kong, Linghe},
   journal={arXiv preprint arXiv:2607.27110},
   year={2026}
 }
