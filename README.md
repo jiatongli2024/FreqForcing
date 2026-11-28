@@ -2,7 +2,7 @@
  * @Author: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
  * @Date: 2026-11-28 13:35:26
  * @LastEditors: error: error: git config user.name & please set dead value or install git && error: git config user.email & please set dead value or install git & please set dead value or install git
- * @LastEditTime: 2026-11-28 13:39:51
+ * @LastEditTime: 2026-11-28 13:45:24
  * @FilePath: /AAAI-26/FreqForcing/README.md
  * @Description: 
  * 
@@ -44,9 +44,8 @@
 > Autoregressive video diffusion models enable real-time streaming video generation. However, errors introduced during self-rollout accumulate over long horizons, manifesting as color drift, motion stagnation, and eventual visual collapse. Existing training-free methods attribute error accumulation to the loss of historical context and use attention sink to compensate for this loss. However, we find that visual degradation primarily stems from erroneous historical tokens, whose key-value pairs distort attention outputs. Although attention sink partially alleviates this issue, visual degradation persists. Motivated by the above analysis, we propose **FreqForcing**, a training-free framework that rectifies attention outputs in long-video generation via Spectral Self-Anchoring (SSA). The proposed SSA leverages the low-frequency components of anchor attention to maintain long-horizon visual stability, while preserving recent changes through the high-frequency components of local attention. FreqForcing extends models pretrained on *5s* clips to minutes-long generation without finetuning. Extensive experiments show that FreqForcing outperforms existing training-free methods quantitatively and qualitatively.
 
 ## 📝 Method Overview
-
 <p align="center">
-  <img src="figs/method.jpg" width="800px">
+  <img src="figs/method.svg" width="800px">
 </p>
 
 ## TODO List
